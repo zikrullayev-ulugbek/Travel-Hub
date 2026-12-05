@@ -11,6 +11,10 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
+    <!-- ================= DRAWER HOLAT CHECKBOXLARI (SAHIFANI O'ZGARTIRMAYDI) ================= -->
+    <input type="checkbox" id="drawer-toggle" class="drawer-checkbox" />
+    <input type="checkbox" id="success-toggle" class="drawer-checkbox" />
+
     <!-- ================= NAVBAR ================= -->
     <header class="navbar">
       <div class="container nav-inner">
@@ -32,9 +36,9 @@
           <li><a href="#page-about">Biz haqimizda</a></li>
         </ul>
 
-        <a href="#drawer-book" class="btn btn-primary nav-cta">
+        <label for="drawer-toggle" class="btn btn-primary nav-cta">
           Sayohatni boshlash
-        </a>
+        </label>
       </div>
     </header>
 
@@ -173,9 +177,9 @@
                       <small>Bir kishi uchun</small>
                       <strong>1 890 000 so‘m</strong>
                     </div>
-                    <a href="#drawer-book" class="circle-link" aria-label="Band qilish">
+                    <label for="drawer-toggle" class="circle-link" aria-label="Band qilish">
                       <i class="bi bi-arrow-right"></i>
-                    </a>
+                    </label>
                   </div>
                 </div>
               </article>
@@ -197,9 +201,9 @@
                       <small>Bir kishi uchun</small>
                       <strong>3 250 000 so‘m</strong>
                     </div>
-                    <a href="#drawer-book" class="circle-link" aria-label="Band qilish">
+                    <label for="drawer-toggle" class="circle-link" aria-label="Band qilish">
                       <i class="bi bi-arrow-right"></i>
-                    </a>
+                    </label>
                   </div>
                 </div>
               </article>
@@ -221,9 +225,9 @@
                       <small>Bir kishi uchun</small>
                       <strong>1 450 000 so‘m</strong>
                     </div>
-                    <a href="#drawer-book" class="circle-link" aria-label="Band qilish">
+                    <label for="drawer-toggle" class="circle-link" aria-label="Band qilish">
                       <i class="bi bi-arrow-right"></i>
-                    </a>
+                    </label>
                   </div>
                 </div>
               </article>
@@ -276,17 +280,20 @@
           </div>
         </div>
 
-        <!-- Modal o'rniga sahifa ichidagi tezkor bron paneli (Inline Booking Strip) -->
+        <!-- Sahifa ichidagi tezkor bron paneli -->
         <div class="container" style="padding-bottom: 90px">
           <div class="booking-strip">
             <div>
               <span class="kicker">Bepul maslahat</span>
               <h2 style="font-size: 32px; margin: 14px 0 10px">Orzudagi sayohatni bugun rejalang</h2>
               <p style="color: rgba(255,255,255,0.8); font-size: 15px">
-                Modal oynalarsiz, shu yerning o‘zida ma’lumot qoldiring — mutaxassisimiz 15 daqiqada sizga mos dastur tuzib beradi.
+                Shu yerning o‘zida ma’lumot qoldiring — mutaxassisimiz 15 daqiqada sizga mos dastur tuzib beradi.
               </p>
             </div>
-            <form class="inline-form" action="#drawer-success">
+            <form
+              class="inline-form"
+              onsubmit="event.preventDefault(); this.reset(); document.getElementById('success-toggle').checked = true;"
+            >
               <input type="text" placeholder="Ismingiz" required />
               <input type="tel" placeholder="+998 90 123 45 67" required />
               <select class="full" required>
@@ -420,7 +427,9 @@
                   <h3>Samarqand durdonalari</h3>
                   <div class="card-footer">
                     <div class="price"><small>Narxi</small><strong>1 890 000 so‘m</strong></div>
-                    <a href="#drawer-book" class="circle-link"><i class="bi bi-arrow-right"></i></a>
+                    <label for="drawer-toggle" class="circle-link" aria-label="Band qilish">
+                      <i class="bi bi-arrow-right"></i>
+                    </label>
                   </div>
                 </div>
               </article>
@@ -436,7 +445,9 @@
                   <h3>Buxoro va Xiva bo‘ylab</h3>
                   <div class="card-footer">
                     <div class="price"><small>Narxi</small><strong>3 250 000 so‘m</strong></div>
-                    <a href="#drawer-book" class="circle-link"><i class="bi bi-arrow-right"></i></a>
+                    <label for="drawer-toggle" class="circle-link" aria-label="Band qilish">
+                      <i class="bi bi-arrow-right"></i>
+                    </label>
                   </div>
                 </div>
               </article>
@@ -452,7 +463,9 @@
                   <h3>Xiva — Ichan-Qal’a sayri</h3>
                   <div class="card-footer">
                     <div class="price"><small>Narxi</small><strong>1 250 000 so‘m</strong></div>
-                    <a href="#drawer-book" class="circle-link"><i class="bi bi-arrow-right"></i></a>
+                    <label for="drawer-toggle" class="circle-link" aria-label="Band qilish">
+                      <i class="bi bi-arrow-right"></i>
+                    </label>
                   </div>
                 </div>
               </article>
@@ -468,7 +481,9 @@
                   <h3>Tog‘lar sari sayohat</h3>
                   <div class="card-footer">
                     <div class="price"><small>Narxi</small><strong>1 450 000 so‘m</strong></div>
-                    <a href="#drawer-book" class="circle-link"><i class="bi bi-arrow-right"></i></a>
+                    <label for="drawer-toggle" class="circle-link" aria-label="Band qilish">
+                      <i class="bi bi-arrow-right"></i>
+                    </label>
                   </div>
                 </div>
               </article>
@@ -498,7 +513,7 @@
                 </div>
                 <div>
                   <div style="margin-bottom:10px"><strong>780 000 so‘m</strong> <small>/ tun</small></div>
-                  <a href="#drawer-book" class="btn btn-soft">Xona band qilish</a>
+                  <label for="drawer-toggle" class="btn btn-soft">Xona band qilish</label>
                 </div>
               </div>
             </article>
@@ -513,7 +528,7 @@
                 </div>
                 <div>
                   <div style="margin-bottom:10px"><strong>620 000 so‘m</strong> <small>/ tun</small></div>
-                  <a href="#drawer-book" class="btn btn-soft">Xona band qilish</a>
+                  <label for="drawer-toggle" class="btn btn-soft">Xona band qilish</label>
                 </div>
               </div>
             </article>
@@ -528,7 +543,7 @@
                 </div>
                 <div>
                   <div style="margin-bottom:10px"><strong>540 000 so‘m</strong> <small>/ tun</small></div>
-                  <a href="#drawer-book" class="btn btn-soft">Xona band qilish</a>
+                  <label for="drawer-toggle" class="btn btn-soft">Xona band qilish</label>
                 </div>
               </div>
             </article>
@@ -543,7 +558,7 @@
                 </div>
                 <div>
                   <div style="margin-bottom:10px"><strong>1 100 000 so‘m</strong> <small>/ tun</small></div>
-                  <a href="#drawer-book" class="btn btn-soft">Xona band qilish</a>
+                  <label for="drawer-toggle" class="btn btn-soft">Xona band qilish</label>
                 </div>
               </div>
             </article>
@@ -580,7 +595,7 @@
       </section>
     </main>
 
-    <!-- ================= MODAL O'RNIGA: SLIDE-OVER DRAWER (YON PANEL) ================= -->
+    <!-- ================= SLIDE-OVER DRAWER (YON PANEL) ================= -->
     <aside id="drawer-book" class="drawer-overlay">
       <div class="drawer-panel">
         <div class="drawer-header">
@@ -588,16 +603,19 @@
             <span class="eyebrow">Tezkor bron</span>
             <h2 style="color:var(--primary); font-size:24px">Sayohatni rejalash</h2>
           </div>
-          <a href="#page-home" class="close-drawer" aria-label="Yopish">
+          <label for="drawer-toggle" class="close-drawer" aria-label="Yopish">
             <i class="bi bi-x-lg"></i>
-          </a>
+          </label>
         </div>
 
         <p style="font-size:14px; color:var(--muted)">
           Ma’lumotlaringizni qoldiring — sayohat menejerimiz sizga mos paket va narxlarni yuboradi.
         </p>
 
-        <form class="drawer-form" action="#drawer-success">
+        <form
+          class="drawer-form"
+          onsubmit="event.preventDefault(); this.reset(); document.getElementById('drawer-toggle').checked = false; document.getElementById('success-toggle').checked = true;"
+        >
           <div>
             <label for="d-name">Ismingiz</label>
             <input id="d-name" type="text" placeholder="Ismingizni kiriting" required />
@@ -645,7 +663,7 @@
         <p style="font-size:14px; color:var(--muted)">
           Mutaxassislarimiz 15 daqiqa ichida siz bilan bog‘lanishadi.
         </p>
-        <a href="#page-home" class="btn btn-primary">Bosh sahifaga qaytish</a>
+        <label for="success-toggle" class="btn btn-primary">Sahifaga qaytish</label>
       </div>
     </aside>
 
@@ -683,7 +701,10 @@
 
         <div>
           <h4>Yangiliklarga obuna</h4>
-          <form class="sub-box" action="#drawer-success">
+          <form
+            class="sub-box"
+            onsubmit="event.preventDefault(); this.reset(); document.getElementById('success-toggle').checked = true;"
+          >
             <input type="email" placeholder="Elektron pochtangiz" required />
             <button type="submit" class="btn btn-accent" aria-label="Obuna">
               <i class="bi bi-arrow-right"></i>

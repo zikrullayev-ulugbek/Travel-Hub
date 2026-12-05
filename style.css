@@ -541,6 +541,7 @@ body:has(#page-about:target) .nav-links a[href="#page-about"]::after {
   color: #fff;
   display: grid;
   place-items: center;
+  cursor: pointer;
   transition: background 0.2s, transform 0.2s;
 }
 .circle-link:hover {
@@ -606,7 +607,7 @@ body:has(#page-about:target) .nav-links a[href="#page-about"]::after {
   font-size: 20px;
 }
 
-/* ============ MODAL O'RNIGA: INLINE TEZKOR BRON VA YON PANEL (DRAWER) ============ */
+/* ============ MODAL / DRAWER (SAHIFANI O'ZGARTIRMASDAN OCHILADI) ============ */
 .booking-strip {
   background: linear-gradient(125deg, var(--primary), #155e8a);
   border-radius: 28px;
@@ -654,6 +655,10 @@ body:has(#page-about:target) .nav-links a[href="#page-about"]::after {
   grid-column: span 2;
 }
 
+.drawer-checkbox {
+  display: none;
+}
+
 .drawer-overlay {
   position: fixed;
   inset: 0;
@@ -666,10 +671,15 @@ body:has(#page-about:target) .nav-links a[href="#page-about"]::after {
   display: flex;
   justify-content: flex-end;
 }
-.drawer-overlay:target {
+
+/* :target hamda checkbox (:checked) orqali sahifa o'zgarmasdan ochilishi */
+.drawer-overlay:target,
+#drawer-toggle:checked ~ #drawer-book,
+#success-toggle:checked ~ #drawer-success {
   opacity: 1;
   pointer-events: auto;
 }
+
 .drawer-panel {
   width: min(440px, 100%);
   height: 100%;
@@ -682,9 +692,13 @@ body:has(#page-about:target) .nav-links a[href="#page-about"]::after {
   flex-direction: column;
   gap: 18px;
 }
-.drawer-overlay:target .drawer-panel {
+
+.drawer-overlay:target .drawer-panel,
+#drawer-toggle:checked ~ #drawer-book .drawer-panel,
+#success-toggle:checked ~ #drawer-success .drawer-panel {
   transform: translateX(0);
 }
+
 .drawer-header {
   display: flex;
   justify-content: space-between;
@@ -699,6 +713,7 @@ body:has(#page-about:target) .nav-links a[href="#page-about"]::after {
   place-items: center;
   font-size: 18px;
   color: var(--primary);
+  cursor: pointer;
 }
 .drawer-form {
   display: flex;
